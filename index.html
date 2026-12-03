@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121416">
+  <meta name="description" content="CircuitCheck, ProofPath AI, Raze, and third place at Hacknauts 2.0. Portfolio of Shubhanshu Ambshta.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shubhanshu Ambshta — Portfolio">
+  <meta property="og:description" content="Engineering projects, certifications, and third place at Hacknauts 2.0.">
+  <meta property="og:image" content="https://shubhanshu-dev.vercel.app/social-card.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://shubhanshu-dev.vercel.app/">
+  <title>Shubhanshu Ambshta — Portfolio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="/src/main.tsx"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-identity">
+      <button class="section-toggle" type="button" aria-label="Site navigation" aria-expanded="false" aria-controls="primary-nav">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <a class="wordmark" href="#home" aria-label="Shubhanshu Ambshta, home"><img class="mark" src="/favicon.svg" width="34" height="34" alt=""><span data-content="name">Shubhanshu Ambshta</span></a>
+      <nav id="primary-nav" class="section-menu" aria-label="Main navigation" hidden>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#work">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="section-wrap" id="home"><div id="portfolio-hero-root"><h1>Shubhanshu Ambshta</h1></div></div>
+
+    <section class="work section-wrap section-pad" id="work" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Projects</h2></div>
+      <div class="project-grid" id="project-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="achievements section-wrap section-pad" id="achievements" aria-labelledby="achievements-title" hidden>
+      <div class="section-heading"><h2 id="achievements-title">Awards</h2></div>
+      <div class="achievement-list" id="achievement-list" aria-label="Achievements"></div>
+    </section>
+
+    <section class="credentials section-wrap section-pad" id="certifications" aria-labelledby="certifications-title">
+      <div class="section-heading"><h2 id="certifications-title">Certifications &amp; learning</h2></div>
+      <ul class="credential-list" id="credential-list"></ul>
+    </section>
+
+    <section class="about section-pad" id="about" aria-labelledby="about-title"><div class="section-wrap about-grid"><div class="about-title"><h2 id="about-title">About me</h2></div><div class="about-body"><p data-content="about">I study Electronics &amp; Communication Engineering at Guru Nanak Dev University, Amritsar.</p><div class="skills-block"><h3>SKILLS</h3><div id="skills-list" class="skills-list"></div></div></div></div></section>
+
+    <section class="contact section-wrap section-pad" id="contact" aria-labelledby="contact-title"><div class="contact-card"><div class="contact-inner"><h2 id="contact-title">Contact Me</h2><p class="contact-intro">I’m looking for <span data-content="seeking">internships and research opportunities in AI and software engineering</span>.</p><div class="contact-actions"><a class="button button-light" data-link="email" href="#" aria-label="Email Shubhanshu">Email me <span aria-hidden="true">↗</span></a><a class="social-link" data-link="linkedin" href="#" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a class="social-link" data-link="github" href="#" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></div></div></div></section>
+  </main>
+  <div id="portfolio-footer-root" class="w-full"></div>
+</body>
+</html>

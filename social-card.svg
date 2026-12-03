@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#121416"/>
+  <text x="76" y="234" font-family="Arial,sans-serif" font-size="66" font-weight="700" fill="#f3ede3">Shubhanshu Ambshta</text>
+  <text x="78" y="318" font-family="Georgia,serif" font-size="40" fill="#e5bb93">Engineering portfolio</text>
+  <text x="78" y="435" font-family="Arial,sans-serif" font-size="25" fill="#b9bdba">CircuitCheck · ProofPath AI · Raze</text>
+  <g transform="translate(836 210) scale(2.8)">
+    <rect x="2" y="2" width="92" height="92" rx="15" fill="#171b1e" stroke="#47555a" stroke-width="2"/>
+    <path d="M43 29H26l-7 7v6l7 6h10l7 6v6l-7 7H18" fill="none" stroke="#f3ede3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M51 67l13-36h3l13 36M56 54h19" fill="none" stroke="#e5bb93" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 18h6" stroke="#8cafab" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

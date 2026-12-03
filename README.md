@@ -1,0 +1,23 @@
+# Shubhanshu Ambshta — Portfolio
+
+Personal portfolio for Shubhanshu Ambshta. The live site is at https://shubhanshu-dev.vercel.app/.
+
+## Run locally
+
+Install Node.js 22 or 24, then run:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000. To build a production copy, run `npm run build`. Run `npm run preview` to serve the build on port 3000.
+
+## Update the site
+
+- `content.js` contains the project, certification, award, and contact entries.
+- `index.html`, `script.js`, and `styles.css` define the page, navigation, and layout.
+- `src/main.tsx` mounts the React Letterform Hero and illustrated footer from `components/ui/`.
+- `public/project-studies.svg` holds the original project illustrations.
+
+Vercel builds the public site with Vite and serves `dist/`. The configuration in `vercel.json` redirects the former About, Projects, and Contact URLs to their sections on the homepage.

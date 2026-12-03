@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="circuitcheck" viewBox="0 0 560 300">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="140" y="50" width="280" height="200" rx="15"/>
+      <rect x="223" y="110" width="114" height="80" rx="5"/>
+      <path d="M156 90h52l34 20m-86 42h67m-67 63h45l23-25m113-66h38l29-30m-67 62h67m-67 24h36l32 38M249 95v15m31-15v15m31-15v15m-62 80v15m31-15v15m31-15v15"/>
+      <circle cx="156" cy="90" r="5"/><circle cx="156" cy="152" r="5"/><circle cx="156" cy="215" r="5"/><circle cx="404" cy="94" r="5"/><circle cx="404" cy="156" r="5"/><circle cx="405" cy="218" r="5"/>
+      <circle cx="280" cy="150" r="20"/><path d="M270 150l7 7 14-15"/>
+    </g>
+  </symbol>
+  <symbol id="bhumidrishti" viewBox="0 0 560 300">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <path opacity=".5" d="M65 198l60-91 79-31 109 32 91-46 103 51-24 108-107 27-69-27-69 30-114-18zm60-91l32 94-33 32m80-157 38 79-4 96m75-143 24 44-30 69m97-159 21 82-49 104m107-27-58-77 82-31m-350 88 85-46 95-3 88-8"/>
+      <path stroke-width="3" d="M109 202l89-45 74 17 103-51 75 12"/>
+      <circle cx="198" cy="157" r="9"/><circle cx="272" cy="174" r="9"/><circle cx="375" cy="123" r="9"/>
+    </g>
+  </symbol>
+  <symbol id="proofpath-ai" viewBox="0 0 560 300">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M143 210V64h124l25 25v121zM267 64v25h25m-123 32h89m-89 24h77m-77 24h44m93-32h42l32-31m-74 49h42l34 31"/>
+      <rect x="367" y="73" width="58" height="44" rx="4"/><rect x="367" y="182" width="58" height="44" rx="4"/>
+      <path d="M384 95h24m-24 109h24"/>
+    </g>
+  </symbol>
+  <symbol id="raze" viewBox="0 0 560 300">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M120 153l88-61 88 61 110-61m-198 0v118l88-57 110 57m-286-57 88 57m198-118v118"/>
+      <circle cx="120" cy="153" r="12"/><circle cx="208" cy="92" r="12"/><circle cx="208" cy="210" r="12"/><circle cx="296" cy="153" r="12"/><circle cx="406" cy="92" r="12"/><circle cx="406" cy="210" r="12"/>
+      <rect x="337" y="173" width="26" height="16" rx="3" fill="currentColor" transform="rotate(27 350 181)"/>
+    </g>
+  </symbol>
+  <symbol id="esp32-embedded-systems-journey" viewBox="0 0 560 300">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="184" y="65" width="192" height="170" rx="13"/><rect x="247" y="121" width="66" height="62" rx="4"/>
+      <path d="M200 94h22m-22 28h22m-22 28h22m-22 28h22m-22 28h22m116-112h22m-22 28h22m-22 28h22m-22 28h22m-22 28h22M247 94h17v-9h16v9h16v-9h17m-20 122h-26"/>
+      <circle cx="280" cy="152" r="8"/>
+    </g>
+  </symbol>
+  <symbol id="touchy-desktop" viewBox="0 0 560 300">
+    <g fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="126" y="63" width="308" height="160" rx="11"/>
+      <path d="M126 88h308M252 223v19m56-19v19m-80 0h104M157 157h23l12-17 14 35 17-61 16 44 18-12 12 11h134"/>
+      <circle cx="145" cy="76" r="2"/><circle cx="157" cy="76" r="2"/><circle cx="169" cy="76" r="2"/>
+    </g>
+  </symbol>
+</svg>
