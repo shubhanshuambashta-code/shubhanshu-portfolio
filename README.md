@@ -16,8 +16,7 @@ Open http://localhost:3000. To build a production copy, run `npm run build`. Run
 ## Update the site
 
 - `content.js` contains the project, certification, award, and contact entries.
-- `index.html`, `script.js`, and `styles.css` define the page, navigation, and layout.
-- `src/main.tsx` mounts the React Letterform Hero and illustrated footer from `components/ui/`.
-- `public/project-studies.svg` holds the original project illustrations.
+- `index.html`, `script.js`, and `styles.css` define the active portfolio, project panels, theme, and interactions.
+- `public/media/` contains the portrait and project images. The illustrative ESP32 photo is by Surya.S, from https://github.com/sparky390/esp32-oled-animation (MIT notice in index.html).
 
 Vercel builds the public site with Vite and serves `dist/`. The configuration in `vercel.json` redirects the former About, Projects, and Contact URLs to their sections on the homepage.

@@ -5,7 +5,7 @@ window.PORTFOLIO = {
   location: "Amritsar / Ludhiana, Punjab, India",
   about: "I study Electronics & Communication Engineering at Guru Nanak Dev University, Amritsar. I built CircuitCheck for KiCad reviews and Raze to show how network protocols work. I’m interested in research that connects AI and electronics.",
   seeking: "internships and research opportunities in AI and software engineering",
-  links: { resume: "#", email: "shubhanshuambashta@gmail.com", linkedin: "https://www.linkedin.com/in/shubhanshu-ambshta/", github: "https://github.com/shubhanshuambashta-code" },
+  links: { instagram: "https://www.instagram.com/shubh.an.shu/", resume: "#", email: "shubhanshuambashta@gmail.com", linkedin: "https://www.linkedin.com/in/shubhanshu-ambshta/", github: "https://github.com/shubhanshuambashta-code" },
   skills: [
     { area: "Software", items: ["React", "TypeScript", "Python", "FastAPI", "Git"] },
     { area: "Project work", items: ["Browser extensions", "KiCad", "Geospatial visualization"] }
@@ -102,7 +102,8 @@ window.PORTFOLIO = {
       title: "Hacknauts 2.0 — Third Place",
       issuer: "Guru Nanak Dev Engineering College (GNDEC), Ludhiana",
       date: "November 2026",
-      type: "Award certificate"
+      type: "Award certificate",
+      url: "https://lnkd.in/p/g6yn3yfi"
     },
     {
       title: "AI-Powered Precision Agriculture with LLMs and IoT",
