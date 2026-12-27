@@ -238,6 +238,7 @@ article:first-child .eyebrow{color:var(--red)}
 #more>details summary:after{margin-left:auto}
 .mini{display:block;flex:none;width:clamp(105px,16vw,206px);aspect-ratio:1.95;border-radius:10px;overflow:hidden}
 .mini.proof img{object-position:bottom}
+.mini.axiom img{object-position:top}
 #more>details[open] summary{margin-bottom:15px}
 #records a.ink,#mail a.ink,footer a.ink{position:relative;display:inline-flex;justify-content:center;background:#ff7744;color:#111;border:1px solid #ff7744;isolation:isolate;overflow:hidden;font-size:15px;font-weight:600;line-height:1.3;min-height:48px;padding:10px 18px;max-width:100%;border-radius:32px;margin:14px 0 4px;transition:background .16s,color .16s,border-color .16s,translate .2s}
 footer a.ink{margin:0}
