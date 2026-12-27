@@ -95,6 +95,22 @@ window.PORTFOLIO = {
       year: "2026",
       source: "https://github.com/shubhanshuambashta-code/Touchy-desktop",
       related: [{ label: "Upstream Blinky project", url: "https://github.com/KingSahil/Blinky" }]
+    },
+    {
+      title: "Axiom",
+      category: "Applied AI",
+      description: "An evidence retrieval workspace and API that help AI agents find sources and return cited passages from web pages and PDFs.",
+      details: {
+        features: [
+          "Search for sources, inspect their outlines, and open relevant passages.",
+          "Ask a question or inspect a specific web page or text-layer PDF in the browser workspace.",
+          "Connect AI clients to the retrieval tools through MCP."
+        ],
+        stack: ["Python", "FastAPI", "MCP"]
+      },
+      year: "2026",
+      demo: "https://axiom-evidence-workspace.vercel.app/",
+      source: "https://github.com/shubhanshuambashta-code/AXIOM"
     }
   ],
   certifications: [
