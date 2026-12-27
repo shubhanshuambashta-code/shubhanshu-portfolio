@@ -12,12 +12,12 @@ data.projects.forEach((p,j)=>{
  const refs=(p.related||[]).map(item=>'<a href="'+item.url+'">'+item.label+arrow+'</a>').join('')
  const features=(p.details?.features||[]).map(f=>'<li>'+f+'</li>').join('')
  const info=(features?'<ul>'+features+'</ul>':'')+'<p>'+(p.details?.stack||p.tags||[]).join(' · ')+'</p><div class="links">'+refs+'</div>'
- let img='<img loading="lazy" decoding="async" src="'+photos[j]+'" alt="'+artNames[j]+'">'
+ let img=photos[j]?'<img loading="lazy" decoding="async" src="'+photos[j]+'" alt="'+artNames[j]+'">':''
  if(j===0)img+='<img loading="lazy" src="/media/circuitcheck-panel.png" alt="CircuitCheck Tinkercad extension reviewing the button circuit">'
  const credit=j===4?'<div class="credit">Illustrative setup · Photo by <a href="https://github.com/sparky390/esp32-oled-animation/blob/773a8ca867c61ad567c8fab5c0fd87b55b2712d9/images/Setup%202.JPEG">Surya.S</a> · <a href="https://github.com/sparky390/esp32-oled-animation/blob/773a8ca867c61ad567c8fab5c0fd87b55b2712d9/LICENSE">MIT</a></div>':''
  const url=p.demo||p.source
  if([0,1,4].includes(j))$('.grid').insertAdjacentHTML('beforeend','<article><a class="cover" href="'+url+'">'+img+'</a><div class="copy"><div class="eyebrow">'+(j===0?'Featured project · ':'')+p.category+'</div><h3><a href="'+url+'">'+p.title+arrow+'</a></h3><p>'+p.description+'</p>'+links+'<details><summary>Project details</summary>'+info+credit+'</details></div></article>')
- else $('#more').insertAdjacentHTML('beforeend','<details><summary><span class="mini '+(j===2?'proof':'')+'">'+img+'</span>'+p.title+'</summary><p>'+p.description+'</p>'+info+links+'</details>')
+ else $('#more').insertAdjacentHTML('beforeend','<details><summary>'+(img?'<span class="mini '+(j===2?'proof':'')+'">'+img+'</span>':'')+p.title+'</summary><p>'+p.description+'</p>'+info+links+'</details>')
 })
 
 $('#records').innerHTML=data.certifications.map(c=>'<details><summary>'+c.title+'</summary><p>'+c.issuer+' · '+c.date+'<br>'+c.type+'</p>'+(c.url?'<a href="'+c.url+'">View on LinkedIn '+arrow+'</a>':'')+'</details>').join('')
