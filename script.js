@@ -6,6 +6,7 @@ $('#bio').innerHTML='<div><p>I study Electronics and Communication Engineering a
 $('#mail').innerHTML='<p>I’m looking for '+data.seeking+'.</p><a href="mailto:'+data.links.email+'">'+data.links.email+arrow+'</a><div class="socials"><a href="'+data.links.linkedin+'">LinkedIn'+arrow+'</a><a href="'+data.links.instagram+'">Instagram'+arrow+'</a></div>'
 const artNames=['Arduino button circuit in Tinkercad','BhumiDrishti risk dashboard with demonstration data','ProofPath AI case workspace','Raze networking lessons','ESP32 wired to a breadboard with jumper leads','Touchy Desktop interface from the project repository','Axiom’s live workspace showing a cited passage from the SQLite documentation']
 const photos=["/media/circuitcheck.png","/media/bhumidrishti.jpg","/media/proofpath.jpg","/media/raze.jpg","/media/esp32.jpg","/media/touchy.jpg","/media/axiom-workspace.jpg"]
+const moreProjects=$('#more')
 data.projects.forEach((p,j)=>{
  if(j===0)p.demo='https://circuitcheck-web.vercel.app/'
  const links='<div class="links"><a href="'+p.source+'">GitHub '+arrow+'</a>'+(p.demo?'<a href="'+p.demo+'">Live demo '+arrow+'</a>':'')+'</div>'
@@ -17,8 +18,10 @@ data.projects.forEach((p,j)=>{
  const credit=j===4?'<div class="credit">Illustrative setup · Photo by <a href="https://github.com/sparky390/esp32-oled-animation/blob/773a8ca867c61ad567c8fab5c0fd87b55b2712d9/images/Setup%202.JPEG">Surya.S</a> · <a href="https://github.com/sparky390/esp32-oled-animation/blob/773a8ca867c61ad567c8fab5c0fd87b55b2712d9/LICENSE">MIT</a></div>':''
  const url=p.demo||p.source
  if([0,1,4].includes(j))$('.grid').insertAdjacentHTML('beforeend','<article><a class="cover" href="'+url+'">'+img+'</a><div class="copy"><div class="eyebrow">'+(j===0?'Featured project · ':'')+p.category+'</div><h3><a href="'+url+'">'+p.title+arrow+'</a></h3><p>'+p.description+'</p>'+links+'<details><summary>Project details</summary>'+info+credit+'</details></div></article>')
- else $('#more').insertAdjacentHTML('beforeend','<details><summary>'+(img?'<span class="mini '+(j===2?'proof':p.title==='Axiom'?'axiom':'')+'">'+img+'</span>':'')+p.title+'</summary><p>'+p.description+'</p>'+info+links+(p.title==='Axiom'?'<p><a href="'+photos[j]+'">View full screenshot '+arrow+'</a></p>':'')+'</details>')
+ else moreProjects.insertAdjacentHTML('beforeend','<details><summary>'+(img?'<span class="mini '+(j===2?'proof':p.title==='Axiom'?'axiom':'')+'">'+img+'</span>':'')+p.title+'</summary><p>'+p.description+'</p>'+info+links+(p.title==='Axiom'?'<p><a href="'+photos[j]+'">View full screenshot '+arrow+'</a></p>':'')+'</details>')
 })
+
+$('#more-summary').textContent='More projects ('+moreProjects.querySelectorAll(':scope > details').length+')'
 
 $('#records').innerHTML=data.certifications.map(c=>'<details><summary>'+c.title+'</summary><p>'+c.issuer+' · '+c.date+'<br>'+c.type+'</p>'+(c.url?'<a href="'+c.url+'">View on LinkedIn '+arrow+'</a>':'')+'</details>').join('')
 const ctx=$('canvas').getContext('2d'),{sin,cos,PI}=Math

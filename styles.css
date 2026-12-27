@@ -52,6 +52,7 @@ details p{max-width:65ch}
 #more{margin-top:36px}
 #more>summary{justify-content:start;gap:18px;font-size:18px}
 .split p+p{margin-top:16px}
+.contact-intro p{max-width:38ch;margin-top:14px}
 #contact a{width:fit-content;overflow-wrap:anywhere}
 footer{padding:24px 0}
 @media(max-width:950px){body{width:90%}.actions,nav{gap:17px}h1{font-size:8.45vw}.caption{letter-spacing:0}.actions{flex-wrap:wrap}.hero{grid-template-columns:55% 42%}}
