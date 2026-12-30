@@ -205,12 +205,13 @@ h1{letter-spacing:-.055em}
 @media(max-width:380px){h1{font-size:13.5vw}}
 
 figure{position:relative;isolation:isolate}
-.hero>figure{outline:1px solid var(--accent);outline-offset:4px}
 #portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 23%;opacity:0;transition:opacity .32s;pointer-events:none;z-index:1}
 figure.show-photo #portrait{opacity:1}
 figure.show-photo :is(.art,.caption,.kicker){visibility:hidden}
 #swap{position:absolute;z-index:2;top:13px;right:14px;width:auto;padding:0 14px;border-radius:30px;background:#16151ae8;border:1px solid #ffffff52;color:white;font:600 13px Arial;gap:8px}
+#swap{outline:2px solid #ff936e;outline-offset:3px}
 #swap:hover{background:#2b2529}
+#swap:focus-visible{box-shadow:inset 0 0 0 2px #f6f5f0}
 #swap svg{width:17px}
 #records a{width:fit-content;padding:0 18px;border:1px solid var(--edge);background:var(--surface);margin:16px 0 8px;border-radius:30px;font-size:15px;white-space:nowrap}
 #records a:hover{border-color:var(--red)}
