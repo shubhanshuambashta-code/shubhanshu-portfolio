@@ -1,4 +1,5 @@
 import "./content.js";
+import { onPress } from "./press-feedback.js";
 
 const opening = document.getElementById("opening");
 const portfolio = document.getElementById("portfolio");
@@ -169,47 +170,14 @@ function syncRoute() {
   }
 }
 
-function onPress(control, action) {
-  control.addEventListener("click", async event => {
-    if (control === explore && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
-    event.preventDefault();
-    if (opening.querySelector(".opening-press-fill")) return;
-
-    const { left, top, width, height } = control.getBoundingClientRect();
-    const x = event.detail ? event.clientX - left : width / 2;
-    const y = event.detail ? event.clientY - top : height / 2;
-    const radius = Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) + 2;
-    const origin = radius => "circle(" + radius + "px at " + x + "px " + y + "px)";
-
-    const fill = document.createElement("span");
-    fill.className = "opening-press-fill";
-    fill.setAttribute("aria-hidden", "true");
-    fill.append(...Array.from(control.childNodes, node => node.cloneNode(true)));
-    control.append(fill);
-
-    try {
-      const full = { clipPath: origin(radius) };
-      const frames = reducedMotion.matches ? [full, full] : [
-        { clipPath: origin(0), easing: "cubic-bezier(.22,.7,.28,1)" },
-        { ...full, offset: .78 },
-        full,
-      ];
-      await fill.animate(frames, { duration: reducedMotion.matches ? 90 : 350, fill: "both" }).finished;
-      if (!opening.hidden) action();
-    } finally {
-      fill.remove();
-    }
-  });
-}
-
 onPress(settings, () => {
   controls.hidden = !controls.hidden;
   settings.setAttribute("aria-expanded", String(!controls.hidden));
-});
+}, opening);
 
-onPress(pause, () => setPaused(!paused));
-onPress(replay, startOpening);
-onPress(skip, finishOpening);
+onPress(pause, () => setPaused(!paused), opening);
+onPress(replay, startOpening, opening);
+onPress(skip, finishOpening, opening);
 opening.querySelector(".opening-wordmark").addEventListener("click", event => {
   event.preventDefault();
   startOpening();
@@ -220,7 +188,7 @@ onPress(explore, () => {
   const top = document.getElementById("top");
   top.tabIndex = -1;
   top.focus({ preventScroll: true });
-});
+}, opening);
 
 reducedMotion.addEventListener("change", event => {
   if (event.matches) {

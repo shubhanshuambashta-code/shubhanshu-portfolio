@@ -94,6 +94,19 @@ article,#more>details,a,button,summary{transition:translate .32s cubic-bezier(.2
 :is(.actions a,button,article,#more>details):hover{translate:0 -4px;border-color:#999;box-shadow:0 7px 16px #0002}
 nav a:hover,summary:hover,.links a:hover{translate:0 -2px}
 }
+.press-fill {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: inherit;
+  border-radius: inherit;
+  background: #fff;
+  color: #0c0d0e;
+  pointer-events: none;
+}
+
 body .lifted,body .actions a.lifted,body #more>details.lifted{translate:var(--dx,0px) var(--dy,-8px);border-color:#aaa;box-shadow:0 10px 25px #0004;transition:translate .11s ease-out}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:2}
@@ -210,7 +223,7 @@ figure.show-photo #portrait{opacity:1}
 figure.show-photo :is(.art,.caption,.kicker){visibility:hidden}
 #swap{position:absolute;z-index:2;top:13px;right:14px;width:auto;padding:0 14px;border-radius:30px;background:#16151ae8;border:1px solid #ffffff52;color:white;font:600 13px Arial;gap:8px}
 #swap{outline:2px solid #ff936e;outline-offset:3px}
-#swap:hover{background:#2b2529}
+@media(hover:hover){#swap:hover{background:var(--accent);color:#0c0d0e}}
 #swap:focus-visible{box-shadow:inset 0 0 0 2px #f6f5f0}
 #swap svg{width:17px}
 #records a{width:fit-content;padding:0 18px;border:1px solid var(--edge);background:var(--surface);margin:16px 0 8px;border-radius:30px;font-size:15px;white-space:nowrap}

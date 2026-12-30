@@ -352,19 +352,6 @@ body:has(.opening:not([hidden])) {
   color: var(--ink);
 }
 
-.opening-press-fill {
-  position: absolute;
-  inset: -1px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: inherit;
-  border-radius: inherit;
-  background: #fff;
-  color: var(--opening-action-ink);
-  pointer-events: none;
-}
-
 .opening #opening-pause { min-width: 105px; }
 
 .opening :is(a, button):focus-visible {

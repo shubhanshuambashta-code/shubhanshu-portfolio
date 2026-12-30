@@ -1,4 +1,5 @@
 import "./content.js"
+import { onPress } from "./press-feedback.js"
 const $=s=>document.querySelector(s),data=window.PORTFOLIO,arrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 $('#git').href=data.links.github
 $('#linked').href=data.links.linkedin
@@ -60,12 +61,12 @@ ctx.restore()
 plot(0)
 document.querySelectorAll('.caption button').forEach((b,j)=>b.onclick=()=>plot(j?1:-1))
 
-$('#swap').onclick=()=>{
+onPress($('#swap'),()=>{
  const photo=$('figure').classList.toggle('show-photo')
  $('#swap span').textContent=photo?'Coil studies':'Portrait'
  $('#portrait').setAttribute('aria-hidden',String(!photo))
  if(!photo)plot(0)
-}
+})
 $('.sidebox[href="#awards"]').addEventListener('click',()=>$('#records details').open=true)
 const root=document.documentElement, toggle=$('#theme'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function label(){
