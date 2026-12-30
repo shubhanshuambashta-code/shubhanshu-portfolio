@@ -1,5 +1,5 @@
 import "./content.js"
-import { onPress } from "./press-feedback.js"
+import { addPortfolioPressFeedback } from "./press-feedback.js"
 const $=s=>document.querySelector(s),data=window.PORTFOLIO,arrow='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg>'
 $('#git').href=data.links.github
 $('#linked').href=data.links.linkedin
@@ -61,12 +61,12 @@ ctx.restore()
 plot(0)
 document.querySelectorAll('.caption button').forEach((b,j)=>b.onclick=()=>plot(j?1:-1))
 
-onPress($('#swap'),()=>{
+$('#swap').onclick=()=>{
  const photo=$('figure').classList.toggle('show-photo')
  $('#swap span').textContent=photo?'Coil studies':'Portrait'
  $('#portrait').setAttribute('aria-hidden',String(!photo))
  if(!photo)plot(0)
-})
+}
 $('.sidebox[href="#awards"]').addEventListener('click',()=>$('#records details').open=true)
 const root=document.documentElement, toggle=$('#theme'), reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function label(){
@@ -124,10 +124,11 @@ document.addEventListener('click',e=>{
  const dest=document.getElementById(a.hash.slice(1))
  if(!dest)return
  e.preventDefault()
- setTimeout(()=>{
-   if(location.hash!==a.hash)history.pushState(null,'',a.hash)
-   dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({behavior:'smooth'})
- },120)
+ if(location.hash!==a.hash)history.pushState(null,'',a.hash)
+ dest.tabIndex=-1
+ dest.focus({preventScroll:true})
+ if(a.hash==='#top'&&a.closest('footer'))window.scrollTo({top:0,behavior:'smooth'})
+ else dest.scrollIntoView({behavior:'smooth'})
 })
 let pull=0,lastTouch,frame,delay
 const atEnd=()=>!$('#portfolio').hidden&&innerHeight+scrollY>=root.scrollHeight-2
@@ -188,32 +189,5 @@ function updateClock(){
 }
 updateClock()
 setInterval(updateClock,1000)
-for(const a of document.querySelectorAll('#records a,#mail a,footer a[href="#top"]')){
- a.classList.add('ink')
- const label=document.createElement('span')
- label.append(a.firstChild)
- a.prepend(label)
- a.addEventListener('click',async e=>{
-   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0||reduced.matches)return
-   e.preventDefault()
-   e.stopPropagation()
-   if(a.classList.contains('going'))return
-   const box=a.getBoundingClientRect(),text=label.getBoundingClientRect()
-   a.style.setProperty('--origin',(text.left+text.width/2-box.left)+'px')
-   a.classList.add('going')
-   const effects=a.getAnimations().filter(x=>x.animationName==='spread'||x.animationName==='reink')
-   await Promise.allSettled(effects.map(x=>x.finished))
-   await new Promise(resolve=>setTimeout(resolve,90))
-   if(a.hash==='#top'){
-     const top=document.getElementById('top')
-     if(location.hash!=='#top')history.pushState(null,'','#top')
-     top.tabIndex=-1;top.focus({preventScroll:true})
-     window.scrollTo({top:0,behavior:'smooth'})
-   }else if(a.target==='_blank'){
-     const tab=window.open('about:blank','_blank')
-     if(tab){tab.opener=null;tab.location.replace(a.href)}
-     else location.assign(a.href)
-   }else location.assign(a.href)
-   setTimeout(()=>a.classList.remove('going'),240)
- })
-}
+document.querySelectorAll('#records a,#mail a,footer a[href="#top"]').forEach(a=>a.classList.add('ink'))
+addPortfolioPressFeedback($('#portfolio'))
