@@ -3,6 +3,7 @@ const $=s=>document.querySelector(s),data=window.PORTFOLIO,arrow='<svg aria-hidd
 $('#git').href=data.links.github
 $('#linked').href=data.links.linkedin
 $('#bio').innerHTML='<div><p>I study Electronics and Communication Engineering at Guru Nanak Dev University in Amritsar. I built CircuitCheck to trace schematic issues back to individual components, and Raze to show what happens to a packet as it travels across a network.</p><p>On my workbench, I’ve used an ESP32 to drive an LED, measure Wi-Fi signal strength and experiment with analog sensors. I’m interested in how AI can help interpret signals from physical devices.</p></div><div><p><strong>Software</strong>Python, TypeScript, React, FastAPI and Git</p><p><strong>Electronics</strong>ESP32, KiCad and circuit simulation</p><p><strong>Currently looking for</strong>Internships and research opportunities in AI and software engineering</p></div>'
+$('#mail').innerHTML='<p>I’m looking for '+data.seeking+'.</p><a href="mailto:'+data.links.email+'">'+data.links.email+arrow+'</a><div class="socials"><a href="'+data.links.linkedin+'">LinkedIn'+arrow+'</a><a href="'+data.links.instagram+'">Instagram'+arrow+'</a><a href="'+data.links.github+'">GitHub'+arrow+'</a></div>'
 const artNames=['Arduino button circuit in Tinkercad','BhumiDrishti risk dashboard with demonstration data','ProofPath AI case workspace','Raze networking lessons','ESP32 wired to a breadboard with jumper leads','Touchy Desktop simulation showing how to find a video export control','Axiom’s live workspace showing a cited passage from the SQLite documentation','ChessWin side panel showing a sample practice position and suggested move']
 const photos=["/media/circuitcheck.png","/media/bhumidrishti.jpg","/media/proofpath.jpg","/media/raze.jpg","/media/esp32.jpg","/media/touchy-preview.png","/media/axiom-workspace.jpg","/media/chesswin.png"]
 const moreProjects=$('#more')
@@ -186,7 +187,7 @@ function updateClock(){
 }
 updateClock()
 setInterval(updateClock,1000)
-for(const a of document.querySelectorAll('#records a,footer a[href="#top"]')){
+for(const a of document.querySelectorAll('#records a,#mail a,footer a[href="#top"]')){
  a.classList.add('ink')
  const label=document.createElement('span')
  label.append(a.firstChild)
