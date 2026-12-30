@@ -17,7 +17,7 @@
     },
     {
       "source": "/contact",
-      "destination": "/#contact",
+      "destination": "/#about",
       "permanent": false
     }
   ]

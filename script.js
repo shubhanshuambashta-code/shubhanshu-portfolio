@@ -3,22 +3,22 @@ const $=s=>document.querySelector(s),data=window.PORTFOLIO,arrow='<svg aria-hidd
 $('#git').href=data.links.github
 $('#linked').href=data.links.linkedin
 $('#bio').innerHTML='<div><p>I study Electronics and Communication Engineering at Guru Nanak Dev University in Amritsar. I built CircuitCheck to trace schematic issues back to individual components, and Raze to show what happens to a packet as it travels across a network.</p><p>On my workbench, I’ve used an ESP32 to drive an LED, measure Wi-Fi signal strength and experiment with analog sensors. I’m interested in how AI can help interpret signals from physical devices.</p></div><div><p><strong>Software</strong>Python, TypeScript, React, FastAPI and Git</p><p><strong>Electronics</strong>ESP32, KiCad and circuit simulation</p><p><strong>Currently looking for</strong>Internships and research opportunities in AI and software engineering</p></div>'
-$('#mail').innerHTML='<p>I’m looking for '+data.seeking+'.</p><a href="mailto:'+data.links.email+'">'+data.links.email+arrow+'</a><div class="socials"><a href="'+data.links.linkedin+'">LinkedIn'+arrow+'</a><a href="'+data.links.instagram+'">Instagram'+arrow+'</a></div>'
-const artNames=['Arduino button circuit in Tinkercad','BhumiDrishti risk dashboard with demonstration data','ProofPath AI case workspace','Raze networking lessons','ESP32 wired to a breadboard with jumper leads','Touchy Desktop interface from the project repository','Axiom’s live workspace showing a cited passage from the SQLite documentation']
-const photos=["/media/circuitcheck.png","/media/bhumidrishti.jpg","/media/proofpath.jpg","/media/raze.jpg","/media/esp32.jpg","/media/touchy.jpg","/media/axiom-workspace.jpg"]
+const artNames=['Arduino button circuit in Tinkercad','BhumiDrishti risk dashboard with demonstration data','ProofPath AI case workspace','Raze networking lessons','ESP32 wired to a breadboard with jumper leads','Touchy Desktop simulation showing how to find a video export control','Axiom’s live workspace showing a cited passage from the SQLite documentation','ChessWin side panel showing a sample practice position and suggested move']
+const photos=["/media/circuitcheck.png","/media/bhumidrishti.jpg","/media/proofpath.jpg","/media/raze.jpg","/media/esp32.jpg","/media/touchy-preview.png","/media/axiom-workspace.jpg","/media/chesswin.png"]
 const moreProjects=$('#more')
 data.projects.forEach((p,j)=>{
  if(j===0)p.demo='https://circuitcheck-web.vercel.app/'
  const links='<div class="links"><a href="'+p.source+'">GitHub '+arrow+'</a>'+(p.demo?'<a href="'+p.demo+'">Live demo '+arrow+'</a>':'')+'</div>'
+ const tag = p.tags?.length ? '<p class="eyebrow">' + p.tags.join(' · ') + '</p>' : ''
  const refs=(p.related||[]).map(item=>'<a href="'+item.url+'">'+item.label+arrow+'</a>').join('')
  const features=(p.details?.features||[]).map(f=>'<li>'+f+'</li>').join('')
- const info=(features?'<ul>'+features+'</ul>':'')+'<p>'+(p.details?.stack||p.tags||[]).join(' · ')+'</p><div class="links">'+refs+'</div>'
+ const info=(features?'<ul>'+features+'</ul>':'')+'<p>'+(p.details?.stack||[]).join(' · ')+'</p><div class="links">'+refs+'</div>'
  let img=photos[j]?'<img loading="lazy" decoding="async" src="'+photos[j]+'" alt="'+artNames[j]+'">':''
  if(j===0)img+='<img loading="lazy" src="/media/circuitcheck-panel.png" alt="CircuitCheck Tinkercad extension reviewing the button circuit">'
  const credit=j===4?'<div class="credit">Illustrative setup · Photo by <a href="https://github.com/sparky390/esp32-oled-animation/blob/773a8ca867c61ad567c8fab5c0fd87b55b2712d9/images/Setup%202.JPEG">Surya.S</a> · <a href="https://github.com/sparky390/esp32-oled-animation/blob/773a8ca867c61ad567c8fab5c0fd87b55b2712d9/LICENSE">MIT</a></div>':''
  const url=p.demo||p.source
  if([0,1,4].includes(j))$('.grid').insertAdjacentHTML('beforeend','<article><a class="cover" href="'+url+'">'+img+'</a><div class="copy"><div class="eyebrow">'+(j===0?'Featured project · ':'')+p.category+'</div><h3><a href="'+url+'">'+p.title+arrow+'</a></h3><p>'+p.description+'</p>'+links+'<details><summary>Project details</summary>'+info+credit+'</details></div></article>')
- else moreProjects.insertAdjacentHTML('beforeend','<details><summary>'+(img?'<span class="mini '+(j===2?'proof':p.title==='Axiom'?'axiom':'')+'">'+img+'</span>':'')+p.title+'</summary><p>'+p.description+'</p>'+info+links+(p.title==='Axiom'?'<p><a href="'+photos[j]+'">View full screenshot '+arrow+'</a></p>':'')+'</details>')
+ else moreProjects.insertAdjacentHTML('beforeend','<details><summary>'+(img?'<span class="mini '+(j===2?'proof':p.title==='Axiom'?'axiom':'')+'">'+img+'</span>':'')+p.title+'</summary><p>'+p.description+'</p>'+tag+info+links+(p.title==='Axiom'?'<p><a href="'+photos[j]+'">View full screenshot '+arrow+'</a></p>':'')+'</details>')
 })
 
 $('#more-summary').textContent='More projects ('+moreProjects.querySelectorAll(':scope > details').length+')'
@@ -100,7 +100,7 @@ function release(){
  }
 }
 document.addEventListener('pointerdown',e=>{
- if(e.button!==0||reduced.matches)return
+ if(e.button!==0||reduced.matches||e.target.closest('#opening'))return
  release()
  active=e.target.closest('button,.actions a,.links a,article,#more>details,a,summary')
  if(!active||active.closest('#theme')){active=null;return}
@@ -118,7 +118,7 @@ addEventListener('blur',release)
 document.querySelectorAll('a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'})
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]')
- if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduced.matches)return
+ if(!a||a.closest('#opening')||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduced.matches)return
  const dest=document.getElementById(a.hash.slice(1))
  if(!dest)return
  e.preventDefault()
@@ -128,7 +128,7 @@ document.addEventListener('click',e=>{
  },120)
 })
 let pull=0,lastTouch,frame,delay
-const atEnd=()=>innerHeight+scrollY>=root.scrollHeight-2
+const atEnd=()=>!$('#portfolio').hidden&&innerHeight+scrollY>=root.scrollHeight-2
 function drawPull(){document.body.style.transform=pull?'translateY('+(-pull)+'px)':''}
 function spring(){
  clearTimeout(delay);cancelAnimationFrame(frame)
@@ -173,7 +173,7 @@ function reveal(){
  root.classList.remove('loading')
  $('main').removeAttribute('aria-busy')
 }
-if(performance.now()>180)reveal()
+if(performance.now()>180&&!$('#portfolio').hidden)reveal()
 else{root.classList.remove('loading');$('main').removeAttribute('aria-busy')}
 document.addEventListener('dragstart',e=>{if(active)e.preventDefault()})
 const localClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
@@ -186,7 +186,7 @@ function updateClock(){
 }
 updateClock()
 setInterval(updateClock,1000)
-for(const a of document.querySelectorAll('#records a,#mail a,footer a[href="#top"]')){
+for(const a of document.querySelectorAll('#records a,footer a[href="#top"]')){
  a.classList.add('ink')
  const label=document.createElement('span')
  label.append(a.firstChild)

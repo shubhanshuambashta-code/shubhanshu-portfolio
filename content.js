@@ -87,14 +87,13 @@ window.PORTFOLIO = {
     {
       title: "Touchy Desktop",
       category: "Desktop software",
-      description: "An adaptation of Blinky with a new website and setup instructions for Windows and Linux.",
+      description: "A screen-aware desktop assistant that explains what is on screen and highlights the next step in an app.",
       details: {
-        features: ["Adapted the project identity and website.", "Documented desktop setup for Windows and Linux.", "Supports a configured AI provider or a local Ollama model."],
+        features: ["Ask questions about the current screen and get contextual guidance.", "Use a configured AI provider or a local Ollama model."],
         stack: ["Node.js", "Python", "Ollama"]
       },
       year: "2026",
-      source: "https://github.com/shubhanshuambashta-code/Touchy-desktop",
-      related: [{ label: "Upstream Blinky project", url: "https://github.com/KingSahil/Blinky" }]
+      source: "https://github.com/shubhanshuambashta-code/Touchy-desktop"
     },
     {
       title: "Axiom",
@@ -111,6 +110,22 @@ window.PORTFOLIO = {
       year: "2026",
       demo: "https://axiom-evidence-workspace.vercel.app/",
       source: "https://github.com/shubhanshuambashta-code/AXIOM"
+    },
+    {
+      title: "ChessWin",
+      category: "Browser extension",
+      description: "ChessWin is a Chromium side panel for private chess practice that mirrors the board and shows Stockfish move suggestions.",
+      tags: ["Browser extension"],
+      details: {
+        features: [
+          "Shows suggested moves in chess notation and plain English, with a preview of the likely reply.",
+          "Includes a local demo for practicing on a board you control.",
+          "Fair-play warning: ChessWin is prohibited on Chess.com, Lichess, and other competitive chess sites. Use it only for private practice where engine assistance is explicitly allowed."
+        ],
+        stack: ["Chromium", "JavaScript", "Stockfish"]
+      },
+      year: "2026",
+      source: "https://github.com/shubhanshuambashta-code/ChessWin"
     }
   ],
   certifications: [
